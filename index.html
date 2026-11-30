@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأنظمة الذكية وحماية المناخ</title>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. Design Tokens & Base Styles
+       ========================================= */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-subtle: #F9FBFD;
+      --pastel-blue: #E3F2FD;
+      --pastel-blue-border: #90CAF9;
+      --pastel-mint: #E8F5E9;
+      --pastel-mint-border: #81C784;
+      --pastel-lavender: #F3E5F5;
+      --pastel-lavender-border: #CE93D8;
+      --pastel-peach: #FFF3E0;
+      --pastel-peach-border: #FFCC80;
+      --pastel-pink: #FCE4EC;
+      --pastel-pink-border: #F48FB1;
+      --text-primary: #2D3748;
+      --text-secondary: #5A6B82;
+      --accent-green: #2E7D32;
+      --accent-blue: #1565C0;
+      --accent-purple: #6A1B9A;
+      --accent-coral: #E57373;
+      --shadow-sm: 0 4px 12px rgba(45, 55, 72, 0.06);
+      --shadow-md: 0 8px 24px rgba(45, 55, 72, 0.09);
+      --shadow-lg: 0 14px 34px rgba(45, 55, 72, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Calibri', 'Segoe UI', sans-serif;
+      background-color: var(--bg-white);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(227, 242, 253, 0.65) 0%, transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(232, 245, 233, 0.65) 0%, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(243, 229, 245, 0.55) 0%, transparent 35%),
+        radial-gradient(circle at 12% 85%, rgba(255, 243, 224, 0.6) 0%, transparent 35%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* =========================================
+       2. Top Header Bar
+       ========================================= */
+    .game-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #EDF2F7;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(45, 55, 72, 0.05);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #E3F2FD, #E8F5E9);
+      border: 2px solid #BBDEFB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Score Pill */
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pastel-peach);
+      border: 1.5px solid var(--pastel-peach-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #8D4E00;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease;
+    }
+
+    .stat-pill.bump {
+      transform: scale(1.12);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    /* Progress Bar Container */
+    .progress-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 170px;
+      background: var(--pastel-blue);
+      border: 1.5px solid var(--pastel-blue-border);
+      padding: 7px 14px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #66BB6A, #42A5F5);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+
+    .btn-retry {
+      background: linear-gradient(135deg, #FCE4EC, #F3E5F5);
+      color: #7B1FA2;
+      border: 1.5px solid #CE93D8;
+    }
+
+    .btn-retry:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, #F8BBD0, #E1BEE7);
+    }
+
+    .btn-retry:active {
+      transform: translateY(0);
+    }
+
+    .btn-sound {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1.5px solid #CBD5E0;
+      padding: 10px 13px;
+    }
+
+    .btn-sound:hover {
+      background: #F7FAFC;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       3. Feedback Banner (Floating Toast)
+       ========================================= */
+    .feedback-container {
+      position: fixed;
+      top: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+
+    .feedback-container.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .feedback-toast {
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid transparent;
+    }
+
+    .feedback-toast.success {
+      background: var(--pastel-mint);
+      color: #1B5E20;
+      border-color: #66BB6A;
+    }
+
+    .feedback-toast.error {
+      background: var(--pastel-pink);
+      color: #AD1457;
+      border-color: #F06292;
+    }
+
+    .feedback-toast.info {
+      background: var(--pastel-blue);
+      color: #0D47A1;
+      border-color: #64B5F6;
+    }
+
+    /* =========================================
+       4. Main Two-Column Game Layout
+       ========================================= */
+    .game-main {
+      max-width: 1320px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #EDF2F7;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: #F7FAFC;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* =========================================
+       5. Illustrated Climate Board (5 Problems)
+       ========================================= */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    /* Make the 5th card span nicely or center on desktop */
+    .problem-panel {
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .problem-panel:nth-child(5) {
+      grid-column: 1 / -1;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Pastel theme per problem */
+    .problem-panel[data-theme="peach"] {
+      background: var(--pastel-peach);
+      border-color: var(--pastel-peach-border);
+    }
+    .problem-panel[data-theme="lavender"] {
+      background: var(--pastel-lavender);
+      border-color: var(--pastel-lavender-border);
+    }
+    .problem-panel[data-theme="pink"] {
+      background: var(--pastel-pink);
+      border-color: var(--pastel-pink-border);
+    }
+    .problem-panel[data-theme="blue"] {
+      background: var(--pastel-blue);
+      border-color: var(--pastel-blue-border);
+    }
+    .problem-panel[data-theme="mint"] {
+      background: var(--pastel-mint);
+      border-color: var(--pastel-mint-border);
+    }
+
+    /* Solved state enhancement */
+    .problem-panel.solved {
+      background: #F1FBF3 !important;
+      border-color: #66BB6A !important;
+      box-shadow: 0 8px 24px rgba(102, 187, 106, 0.22);
+    }
+
+    .problem-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .problem-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .problem-number {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .solved-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: #43A047;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .problem-panel.solved .solved-badge {
+      display: inline-flex;
+    }
+
+    .scene-illustration {
+      width: 100%;
+      height: 135px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .problem-panel.solved .scene-illustration {
+      box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.25);
+      filter: brightness(1.04) saturate(1.1);
+    }
+
+    .scene-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Drop Zone */
+    .drop-zone {
+      min-height: 76px;
+      border: 2.5px dashed #94A3B8;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .drop-zone-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .drop-zone.drag-over,
+    .drop-zone.tap-ready {
+      border-color: #42A5F5;
+      background: #E3F2FD;
+      transform: scale(1.02);
+      box-shadow: 0 0 0 4px rgba(66, 165, 245, 0.2);
+    }
+
+    .drop-zone.drag-over .drop-zone-label,
+    .drop-zone.tap-ready .drop-zone-label {
+      color: #1565C0;
+    }
+
+    .drop-zone.wrong {
+      border-color: #E57373;
+      background: #FFEBEE;
+      animation: shake 0.45s ease-in-out;
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: #66BB6A;
+      background: #FFFFFF;
+      padding: 10px 12px;
+      cursor: default;
+      text-align: right;
+      align-items: stretch;
+    }
+
+    /* =========================================
+       6. Side Panel: Draggable Solution Cards
+       ========================================= */
+    .solutions-panel {
+      position: sticky;
+      top: 96px;
+    }
+
+    .solutions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 200px;
+    }
+
+    .solution-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: grab;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      user-select: none;
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    .solution-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #90CAF9;
+    }
+
+    .solution-card:active {
+      cursor: grabbing;
+    }
+
+    .solution-card.dragging {
+      opacity: 0.55;
+      transform: scale(0.97);
+    }
+
+    .solution-card.selected {
+      border-color: #1E88E5;
+      background: #F0F7FF;
+      box-shadow: 0 0 0 4px rgba(30, 136, 229, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .solution-card.wrong-shake {
+      border-color: #E57373;
+      background: #FFF5F5;
+      animation: shake 0.45s ease-in-out;
+    }
+
+    .solution-card.locked {
+      cursor: default;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+      transform: none !important;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tech-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-iot {
+      background: var(--pastel-blue);
+      color: #0D47A1;
+      border: 1px solid #90CAF9;
+    }
+
+    .badge-ai {
+      background: var(--pastel-lavender);
+      color: #6A1B9A;
+      border: 1px solid #CE93D8;
+    }
+
+    .badge-robotics {
+      background: var(--pastel-mint);
+      color: #1B5E20;
+      border: 1px solid #81C784;
+    }
+
+    .card-main-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .empty-tray-msg {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--pastel-mint);
+      border: 2px dashed var(--pastel-mint-border);
+      border-radius: var(--radius-md);
+      color: #1B5E20;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: none;
+    }
+
+    .empty-tray-msg.show {
+      display: block;
+      animation: popIn 0.4s ease;
+    }
+
+    /* =========================================
+       7. Animations & Confetti
+       ========================================= */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    /* =========================================
+       8. Completion Modal
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 55, 72, 0.48);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      max-width: 480px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid var(--pastel-mint-border);
+      transform: scale(0.85);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-overlay.show .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-trophy {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF3E0, #E8F5E9);
+      border: 3px solid #FFCC80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1B5E20;
+      margin-bottom: 10px;
+    }
+
+    .modal-text {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-score-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pastel-peach);
+      border: 2px solid var(--pastel-peach-border);
+      color: #8D4E00;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .btn-play-again {
+      background: linear-gradient(135deg, #43A047, #2E7D32);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      padding: 12px 28px;
+      width: 100%;
+    }
+
+    .btn-play-again:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+    }
+
+    /* =========================================
+       9. Responsive Design (Tablet & Mobile)
+       ========================================= */
+    @media (max-width: 1024px) {
+      .game-main {
+        grid-template-columns: 1fr;
+      }
+      .solutions-panel {
+        position: static;
+        order: -1;
+      }
+      .solutions-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        justify-content: center;
+        text-align: center;
+      }
+      .brand-block {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .header-controls {
+        justify-content: center;
+        width: 100%;
+      }
+      .problems-grid {
+        grid-template-columns: 1fr;
+      }
+      .problem-panel:nth-child(5) {
+        max-width: 100%;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Confetti Particle Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Feedback Toast -->
+  <div id="feedback-container" class="feedback-container" aria-live="polite">
+    <div id="feedback-toast" class="feedback-toast success">
+      <span id="feedback-icon">🌟</span>
+      <span id="feedback-text">أحسنت! إجابة رائعة</span>
+    </div>
+  </div>
+
+  <!-- Top Header Bar -->
+  <header class="game-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" fill="#A5D6A7" stroke="#2E7D32" stroke-width="2"/>
+            <path d="M12 14C14 11 19 10 22 13C24 15 23 19 20 20C18 21 17 24 14 25C11 23 10 17 12 14Z" fill="#66BB6A"/>
+            <circle cx="24" cy="11" r="3" fill="#42A5F5"/>
+            <path d="M24 8V5M27 11H30" stroke="#1565C0" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">الأنظمة الذكية وحماية المناخ</h1>
+          <p class="brand-subtitle">اسحب بطاقة الحل الذكي وأسقطها في مكانها المناسب، أو انقر عليها ثم انقر على المشكلة!</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Score Counter -->
+        <div id="score-pill" class="stat-pill" title="نقاطك الحالية">
+          <span>⭐ النقاط:</span>
+          <span id="score-value" class="stat-value">0</span>
+          <span>/ 100</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrapper" title="تقدمك في حل المشكلات المناخية">
+          <div class="progress-top">
+            <span>التقدم</span>
+            <span id="progress-text">0 / 5</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="btn-sound" class="btn btn-sound" type="button" title="تشغيل أو كتم الصوت" aria-label="تبديل الصوت">
+          🔊
+        </button>
+
+        <!-- Retry Button -->
+        <button id="btn-retry" class="btn btn-retry" type="button">
+          <span>🔄</span>
+          <span>إعادة المحاولة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Game Area -->
+  <main class="game-main">
+    <!-- Illustrated Climate Problems Board -->
+    <section class="section-card" aria-label="لوحة المشكلات المناخية">
+      <div class="section-header">
+        <h2 class="section-title">🌍 اللوحة المصورة للمشكلات المناخية</h2>
+        <span class="section-hint">طابق كل مشكلة بالحل الذكي المناسب</span>
+      </div>
+
+      <div id="problems-grid" class="problems-grid">
+        <!-- Problem 1: Global Warming -->
+        <article class="problem-panel" data-problem="global-warming" data-theme="peach">
+          <div class="problem-header">
+            <h3 class="problem-title">
+              <span class="problem-number">1</span>
+              <span>الاحتباس الحراري</span>
+            </h3>
+            <span class="solved-badge">✔ تم الحل</span>
+          </div>
+          <div class="scene-illustration">
+            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للاحتباس الحراري">
+              <rect width="320" height="140" fill="#FFF8E1"/>
+              <!-- Warm Sun -->
+              <circle cx="52" cy="40" r="22" fill="#FFD54F"/>
+              <g stroke="#FFB300" stroke-width="3" stroke-linecap="round">
+                <line x1="52" y1="8" x2="52" y2="14"/>
+                <line x1="52" y1="66" x2="52" y2="72"/>
+                <line x1="20" y1="40" x2="26" y2="40"/>
+                <line x1="78" y1="40" x2="84" y2="40"/>
+                <line x1="30" y1="18" x2="34" y2="22"/>
+                <line x1="70" y1="58" x2="74" y2="62"/>
+                <line x1="70" y1="18" x2="74" y2="22"/>
+                <line x1="30" y1="58" x2="34" y2="62"/>
+              </g>
+              <!-- Earth with Heat Dome -->
+              <circle cx="165" cy="76" r="48" fill="none" stroke="#FFAB91" stroke-width="4" stroke-dasharray="6 5"/>
+              <circle cx="165" cy="76" r="38" fill="#81D4FA"/>
+              <path d="M145 55 C155 50, 172 52, 178 62 C182 70, 170 78, 162 76 C154 74, 142 66, 145 55 Z" fill="#A5D6A7"/>
+              <path d="M170 84 C180 82, 192 88, 190 98 C184 106, 170 105, 166 96 C164 91, 166 86, 170 84 Z" fill="#A5D6A7"/>
+              <!-- Trapped Heat Waves -->
+              <path d="M108 55 Q116 45 108 35" stroke="#FF7043" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M222 55 Q230 45 222 35" stroke="#FF7043" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Rising Thermometer -->
+              <rect x="258" y="24" width="18" height="78" rx="9" fill="#FFFFFF" stroke="#90A4AE" stroke-width="2.5"/>
+              <circle cx="267" cy="104" r="14" fill="#EF5350" stroke="#90A4AE" stroke-width="2.5"/>
+              <rect x="263" y="40" width="8" height="62" rx="4" fill="#EF5350"/>
+              <line x1="278" y1="42" x2="285" y2="42" stroke="#90A4AE" stroke-width="2"/>
+              <line x1="278" y1="58" x2="285" y2="58" stroke="#90A4AE" stroke-width="2"/>
+              <line x1="278" y1="74" x2="285" y2="74" stroke="#90A4AE" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="drop-zone" data-target="global-warming" tabindex="0">
+            <span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>
+          </div>
+        </article>
+
+        <!-- Problem 2: Air Pollution -->
+        <article class="problem-panel" data-problem="air-pollution" data-theme="lavender">
+          <div class="problem-header">
+            <h3 class="problem-title">
+              <span class="problem-number">2</span>
+              <span>تلوث الهواء</span>
+            </h3>
+            <span class="solved-badge">✔ تم الحل</span>
+          </div>
+          <div class="scene-illustration">
+            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي لتلوث الهواء">
+              <rect width="320" height="140" fill="#F3E5F5"/>
+              <!-- Soft Smog Clouds -->
+              <g fill="#CFD8DC">
+                <circle cx="95" cy="36" r="16"/>
+                <circle cx="115" cy="32" r="20"/>
+                <circle cx="136" cy="38" r="15"/>
+                <circle cx="205" cy="34" r="14"/>
+                <circle cx="225" cy="30" r="18"/>
+                <circle cx="244" cy="36" r="13"/>
+              </g>
+              <!-- City Skyline -->
+              <rect x="155" y="58" width="32" height="62" rx="4" fill="#B39DDB"/>
+              <rect x="192" y="48" width="36" height="72" rx="4" fill="#9575CD"/>
+              <rect x="234" y="68" width="28" height="52" rx="4" fill="#CE93D8"/>
+              <!-- Windows -->
+              <g fill="#EDE7F6">
+                <rect x="163" y="66" width="6" height="8" rx="1"/>
+                <rect x="174" y="66" width="6" height="8" rx="1"/>
+                <rect x="163" y="80" width="6" height="8" rx="1"/>
+                <rect x="174" y="80" width="6" height="8" rx="1"/>
+                <rect x="200" y="58" width="7" height="9" rx="1"/>
+                <rect x="213" y="58" width="7" height="9" rx="1"/>
+                <rect x="200" y="74" width="7" height="9" rx="1"/>
+                <rect x="213" y="74" width="7" height="9" rx="1"/>
+              </g>
+              <!-- Factory & Chimneys -->
+              <rect x="42" y="76" width="84" height="44" rx="4" fill="#90A4AE"/>
+              <rect x="56" y="46" width="14" height="32" rx="2" fill="#78909C"/>
+              <rect x="86" y="52" width="14" height="26" rx="2" fill="#78909C"/>
+              <!-- Ground -->
+              <rect x="0" y="118" width="320" height="22" fill="#B0BEC5"/>
+              <!-- Little Car -->
+              <rect x="242" y="102" width="46" height="16" rx="6" fill="#FFAB91"/>
+              <path d="M250 102 L256 92 L274 92 L280 102 Z" fill="#FFCCBC"/>
+              <circle cx="253" cy="118" r="6" fill="#455A64"/>
+              <circle cx="277" cy="118" r="6" fill="#455A64"/>
+              <circle cx="295" cy="110" r="5" fill="#CFD8DC"/>
+              <circle cx="304" cy="105" r="7" fill="#CFD8DC"/>
+            </svg>
+          </div>
+          <div class="drop-zone" data-target="air-pollution" tabindex="0">
+            <span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>
+          </div>
+        </article>
+
+        <!-- Problem 3: Water Shortage & Drought -->
+        <article class="problem-panel" data-problem="drought" data-theme="pink">
+          <div class="problem-header">
+            <h3 class="problem-title">
+              <span class="problem-number">3</span>
+              <span>نقص المياه والجفاف</span>
+            </h3>
+            <span class="solved-badge">✔ تم الحل</span>
+          </div>
+          <div class="scene-illustration">
+            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي لنقص المياه والجفاف">
+              <rect width="320" height="140" fill="#FFF3E0"/>
+              <!-- Bright Sun -->
+              <circle cx="262" cy="36" r="22" fill="#FFD54F"/>
+              <circle cx="262" cy="36" r="28" fill="none" stroke="#FFE082" stroke-width="3" stroke-dasharray="5 5"/>
+              <!-- Dry Cracked Earth -->
+              <rect x="0" y="92" width="320" height="48" fill="#E6BE9A"/>
+              <path d="M35 92 L50 112 L42 132 M50 112 L75 120" stroke="#B5835A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M195 92 L212 114 L205 135 M212 114 L240 108" stroke="#B5835A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M120 106 L142 118 L136 136" stroke="#B5835A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- Drooping Small Plant -->
+              <path d="M136 94 Q134 65 152 58" stroke="#81C784" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="160" cy="64" rx="13" ry="6" transform="rotate(28 160 64)" fill="#A5D6A7"/>
+              <ellipse cx="122" cy="76" rx="11" ry="5" transform="rotate(-32 122 76)" fill="#C5E1A5"/>
+              <!-- Empty Water Drop Outline -->
+              <path d="M72 34 C72 34 56 54 56 64 C56 73 63 80 72 80 C81 80 88 73 88 64 C88 54 72 34 72 34 Z" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2.5" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+          <div class="drop-zone" data-target="drought" tabindex="0">
+            <span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>
+          </div>
+        </article>
+
+        <!-- Problem 4: Floods -->
+        <article class="problem-panel" data-problem="floods" data-theme="blue">
+          <div class="problem-header">
+            <h3 class="problem-title">
+              <span class="problem-number">4</span>
+              <span>الفيضانات</span>
+            </h3>
+            <span class="solved-badge">✔ تم الحل</span>
+          </div>
+          <div class="scene-illustration">
+            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي للفيضانات">
+              <rect width="320" height="140" fill="#E3F2FD"/>
+              <!-- Heavy Rain Clouds -->
+              <g fill="#90CAF9">
+                <circle cx="88" cy="30" r="18"/>
+                <circle cx="112" cy="26" r="22"/>
+                <circle cx="138" cy="32" r="17"/>
+                <circle cx="212" cy="28" r="16"/>
+                <circle cx="234" cy="24" r="20"/>
+                <circle cx="256" cy="30" r="15"/>
+              </g>
+              <!-- Raindrops -->
+              <g stroke="#42A5F5" stroke-width="2.5" stroke-linecap="round">
+                <line x1="88" y1="54" x2="84" y2="66"/>
+                <line x1="112" y1="54" x2="108" y2="66"/>
+                <line x1="134" y1="54" x2="130" y2="66"/>
+                <line x1="214" y1="52" x2="210" y2="64"/>
+                <line x1="238" y1="52" x2="234" y2="64"/>
+              </g>
+              <!-- Small Houses -->
+              <rect x="64" y="76" width="44" height="34" fill="#FFCCBC"/>
+              <polygon points="58,76 86,56 114,76" fill="#FF8A65"/>
+              <rect x="80" y="86" width="12" height="12" rx="2" fill="#FFFFFF"/>
+
+              <rect x="196" y="80" width="40" height="30" fill="#FFE0B2"/>
+              <polygon points="190,80 216,62 242,80" fill="#FFB74D"/>
+              <rect x="210" y="88" width="10" height="10" rx="2" fill="#FFFFFF"/>
+
+              <!-- Rising Water Waves -->
+              <path d="M0 104 Q32 94 64 104 T128 104 T192 104 T256 104 T320 104 L320 140 L0 140 Z" fill="#64B5F6"/>
+              <path d="M0 118 Q36 108 72 118 T144 118 T216 118 T288 118 T320 118 L320 140 L0 140 Z" fill="#42A5F5" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="drop-zone" data-target="floods" tabindex="0">
+            <span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>
+          </div>
+        </article>
+
+        <!-- Problem 5: Melting Ice -->
+        <article class="problem-panel" data-problem="melting-ice" data-theme="mint">
+          <div class="problem-header">
+            <h3 class="problem-title">
+              <span class="problem-number">5</span>
+              <span>ذوبان الجليد</span>
+            </h3>
+            <span class="solved-badge">✔ تم الحل</span>
+          </div>
+          <div class="scene-illustration">
+            <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي لذوبان الجليد">
+              <rect width="320" height="140" fill="#E0F7FA"/>
+              <!-- Warm Sun -->
+              <circle cx="268" cy="32" r="18" fill="#FFE082"/>
+              <!-- Polar Sea -->
+              <rect x="0" y="96" width="320" height="44" fill="#80DEEA"/>
+              <path d="M0 102 Q40 94 80 102 T160 102 T240 102 T320 102" stroke="#4DD0E1" stroke-width="3" fill="none"/>
+              <!-- Melting Glaciers / Icebergs -->
+              <polygon points="48,98 88,42 134,98" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2"/>
+              <polygon points="88,42 108,98 134,98" fill="#E0F7FA"/>
+              <polygon points="154,98 186,58 222,98" fill="#FFFFFF" stroke="#B2EBF2" stroke-width="2"/>
+              <polygon points="186,58 202,98 222,98" fill="#E0F7FA"/>
+              <!-- Floating Small Ice Chunk -->
+              <polygon points="244,104 264,92 288,104" fill="#FFFFFF"/>
+              <!-- Water Droplets Melting Off -->
+              <g fill="#4FC3F7">
+                <circle cx="114" cy="78" r="3.5"/>
+                <circle cx="114" cy="89" r="3"/>
+                <circle cx="204" cy="84" r="3.5"/>
+                <circle cx="164" cy="88" r="3"/>
+              </g>
+            </svg>
+          </div>
+          <div class="drop-zone" data-target="melting-ice" tabindex="0">
+            <span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Side Panel: Draggable Smart Solution Cards -->
+    <aside class="section-card solutions-panel" aria-label="بطاقات الحلول الذكية">
+      <div class="section-header">
+        <h2 class="section-title">🤖 بطاقات الحلول الذكية</h2>
+        <span class="section-hint">اسحب أو انقر للاختيار</span>
+      </div>
+
+      <div id="solutions-list" class="solutions-list">
+        <!-- Cards are dynamically rendered & shuffled by JS -->
+      </div>
+
+      <div id="empty-tray-msg" class="empty-tray-msg">
+        🎉 رائع! لقد استخدمت جميع بطاقات الحلول الذكية بنجاح!
+      </div>
+    </aside>
+  </main>
+
+  <!-- Completion Celebration Modal -->
+  <div id="completion-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-trophy">🏆</div>
+      <h2 id="modal-title" class="modal-title">مبروك! أصبحت بطل المناخ والأنظمة الذكية!</h2>
+      <p class="modal-text">
+        لقد نجحت في ربط جميع المشكلات المناخية بالحلول التقنية الذكية من إنترنت الأشياء والذكاء الاصطناعي والروبوتات.
+      </p>
+      <div class="modal-score-box">
+        <span>⭐ النتيجة النهائية:</span>
+        <span id="final-score">100</span>
+        <span>/ 100</span>
+      </div>
+      <button id="btn-play-again" class="btn btn-play-again" type="button">
+        <span>🔄</span>
+        <span>العب مرة أخرى</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. Game Data: 5 Smart Solutions
+       ============================================================ */
+    const SOLUTIONS_DATA = [
+      {
+        id: 'sol-smart-grid',
+        match: 'global-warming',
+        techLabel: 'إنترنت الأشياء - IoT',
+        badgeClass: 'badge-iot',
+        title: 'شبكات الطاقة الذكية',
+        desc: 'مستشعرات ذكية تقلل استهلاك الكهرباء وانبعاثات الكربون.',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L4 14H11L10 22L20 10H13L13 2Z" fill="#FFD54F" stroke="#F57F17" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        id: 'sol-air-sensors',
+        match: 'air-pollution',
+        techLabel: 'إنترنت الأشياء - IoT',
+        badgeClass: 'badge-iot',
+        title: 'مستشعرات جودة الهواء',
+        desc: 'أجهزة تقيس نسب التلوث والغازات الضارة وتنبه السكان فورًا.',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4 12H15C16.7 12 18 10.7 18 9C18 7.3 16.7 6 15 6C13.6 6 12.5 6.9 12.1 8.2" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4 16H18C19.7 16 21 17.3 21 19C21 20.7 19.7 22 18 22" stroke="#64B5F6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7" cy="8" r="2" fill="#42A5F5"/>
+        </svg>`
+      },
+      {
+        id: 'sol-smart-irrigation',
+        match: 'drought',
+        techLabel: 'الذكاء الاصطناعي - AI',
+        badgeClass: 'badge-ai',
+        title: 'الري الذكي ومستشعرات التربة',
+        desc: 'يحلل رطوبة التربة ويوجه المياه بدقة لتوفيرها.',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C12 3 6 10 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10 12 3 12 3Z" fill="#81D4FA" stroke="#0288D1" stroke-width="1.8"/>
+          <path d="M10 15.5C10 16.6 10.9 17.5 12 17.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'sol-flood-warning',
+        match: 'floods',
+        techLabel: 'الذكاء الاصطناعي - AI',
+        badgeClass: 'badge-ai',
+        title: 'الإنذار المبكر بالفيضانات',
+        desc: 'يحلل بيانات الطقس والأقمار الصناعية للتحذير قبل الفيضان.',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L21 19H3L12 3Z" fill="#E1BEE7" stroke="#8E24AA" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="12" y1="9" x2="12" y2="14" stroke="#6A1B9A" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1.2" fill="#6A1B9A"/>
+        </svg>`
+      },
+      {
+        id: 'sol-polar-robots',
+        match: 'melting-ice',
+        techLabel: 'الروبوتات - Robotics',
+        badgeClass: 'badge-robotics',
+        title: 'الروبوتات القطبية الذكية',
+        desc: 'روبوتات وغواصات آلية تراقب سمك الجليد وتجمع البيانات بأمان.',
+        iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="7" width="14" height="11" rx="3" fill="#A5D6A7" stroke="#2E7D32" stroke-width="1.8"/>
+          <circle cx="9.5" cy="12" r="1.5" fill="#1B5E20"/>
+          <circle cx="14.5" cy="12" r="1.5" fill="#1B5E20"/>
+          <line x1="12" y1="7" x2="12" y2="3.5" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="3" r="1.5" fill="#43A047"/>
+        </svg>`
+      }
+    ];
+
+    const POSITIVE_MESSAGES = [
+      'أحسنت! إجابة رائعة 🌟',
+      'ممتاز! أنت تحمي كوكبنا 🌍',
+      'رائع جدًا! تفكير ذكي 💡',
+      'مبدع! خطوة نحو مستقبل أخضر 🌿',
+      'بطل البيئة! إجابة دقيقة ✨'
+    ];
+
+    /* ============================================================
+       2. Game State & DOM References
+       ============================================================ */
+    let score = 0;
+    let solvedCount = 0;
+    let selectedCardId = null;
+    let soundEnabled = true;
+    let feedbackTimer = null;
+
+    const solutionsListEl = document.getElementById('solutions-list');
+    const emptyTrayMsgEl = document.getElementById('empty-tray-msg');
+    const scoreValueEl = document.getElementById('score-value');
+    const scorePillEl = document.getElementById('score-pill');
+    const progressTextEl = document.getElementById('progress-text');
+    const progressFillEl = document.getElementById('progress-fill');
+    const feedbackContainerEl = document.getElementById('feedback-container');
+    const feedbackToastEl = document.getElementById('feedback-toast');
+    const feedbackIconEl = document.getElementById('feedback-icon');
+    const feedbackTextEl = document.getElementById('feedback-text');
+    const completionModalEl = document.getElementById('completion-modal');
+    const finalScoreEl = document.getElementById('final-score');
+    const btnRetry = document.getElementById('btn-retry');
+    const btnPlayAgain = document.getElementById('btn-play-again');
+    const btnSound = document.getElementById('btn-sound');
+
+    /* ============================================================
+       3. Web Audio API Synthesizer (No External Audio Files)
+       ============================================================ */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSuccessSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.09 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.09 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.09);
+          osc.stop(ctx.currentTime + idx * 0.09 + 0.36);
+        });
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function playErrorSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(155, ctx.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    function playVictorySound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.11);
+          osc.stop(ctx.currentTime + idx * 0.11 + 0.46);
+        });
+      } catch (e) {
+        // Ignore audio errors gracefully
+      }
+    }
+
+    /* ============================================================
+       4. Confetti Particle System (Canvas)
+       ============================================================ */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function spawnConfetti(x, y, count = 36) {
+      const colors = ['#66BB6A', '#42A5F5', '#AB47BC', '#FFA726', '#EC407A', '#FFEE58'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 6;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1,
+          gravity: 0.16
+        });
+      }
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rotation += p.vRot;
+        p.alpha -= 0.015;
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.alpha);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        cCtx.restore();
+      });
+
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* ============================================================
+       5. Feedback Toast Helper
+       ============================================================ */
+    function showFeedback(message, type = 'success', icon = '🌟') {
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+      feedbackToastEl.className = `feedback-toast ${type}`;
+      feedbackIconEl.textContent = icon;
+      feedbackTextEl.textContent = message;
+      feedbackContainerEl.classList.add('show');
+
+      feedbackTimer = setTimeout(() => {
+        feedbackContainerEl.classList.remove('show');
+      }, 2400);
+    }
+
+    /* ============================================================
+       6. Utility: Shuffle Array
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ============================================================
+       7. Render Solution Cards & Attach Events
+       ============================================================ */
+    function createSolutionCardElement(sol) {
+      const card = document.createElement('div');
+      card.className = 'solution-card';
+      card.id = sol.id;
+      card.draggable = true;
+      card.dataset.match = sol.match;
+      card.setAttribute('tabindex', '0');
+
+      card.innerHTML = `
+        <div class="card-top-row">
+          <span class="tech-badge ${sol.badgeClass}">${sol.techLabel}</span>
+        </div>
+        <div class="card-main-row">
+          <div class="card-icon-box" aria-hidden="true">${sol.iconSvg}</div>
+          <div>
+            <div class="card-title">${sol.title}</div>
+            <div class="card-desc">${sol.desc}</div>
+          </div>
+        </div>
+      `;
+
+      // Drag events
+      card.addEventListener('dragstart', (e) => {
+        if (card.classList.contains('locked')) {
+          e.preventDefault();
+          return;
+        }
+        e.dataTransfer.setData('text/plain', card.id);
+        e.dataTransfer.effectAllowed = 'move';
+        card.classList.add('dragging');
+        clearCardSelection();
+      });
+
+      card.addEventListener('dragend', () => {
+        card.classList.remove('dragging');
+      });
+
+      // Click / Tap-to-select fallback
+      card.addEventListener('click', () => {
+        if (card.classList.contains('locked')) return;
+        if (selectedCardId === card.id) {
+          clearCardSelection();
+        } else {
+          selectCard(card.id);
+        }
+      });
+
+      return card;
+    }
+
+    function selectCard(cardId) {
+      clearCardSelection();
+      selectedCardId = cardId;
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.classList.add('selected');
+      }
+      document.querySelectorAll('.drop-zone:not(.filled)').forEach(zone => {
+        zone.classList.add('tap-ready');
+      });
+      showFeedback('الآن انقر على المكان الفارغ المناسب على اللوحة!', 'info', '👆');
+    }
+
+    function clearCardSelection() {
+      selectedCardId = null;
+      document.querySelectorAll('.solution-card.selected').forEach(c => c.classList.remove('selected'));
+      document.querySelectorAll('.drop-zone.tap-ready').forEach(z => z.classList.remove('tap-ready'));
+    }
+
+    /* ============================================================
+       8. Match Verification Logic
+       ============================================================ */
+    function handleAttempt(cardId, dropZone) {
+      if (!cardId || dropZone.classList.contains('filled')) return;
+      const card = document.getElementById(cardId);
+      if (!card || card.classList.contains('locked')) return;
+
+      const expectedProblem = dropZone.dataset.target;
+      const cardMatch = card.dataset.match;
+
+      clearCardSelection();
+
+      if (cardMatch === expectedProblem) {
+        // CORRECT MATCH!
+        card.draggable = false;
+        card.classList.add('locked');
+        dropZone.innerHTML = '';
+        dropZone.classList.add('filled');
+        dropZone.appendChild(card);
+
+        const panel = dropZone.closest('.problem-panel');
+        if (panel) panel.classList.add('solved');
+
+        score += 20;
+        solvedCount += 1;
+        updateStatsUI();
+
+        // Confetti burst around the matched drop zone
+        const rect = dropZone.getBoundingClientRect();
+        spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+
+        // Positive message & chime
+        const msg = POSITIVE_MESSAGES[(solvedCount - 1) % POSITIVE_MESSAGES.length];
+        showFeedback(msg, 'success', '✨');
+        playSuccessSound();
+
+        // Check if tray is empty
+        if (solvedCount === SOLUTIONS_DATA.length) {
+          emptyTrayMsgEl.classList.add('show');
+          setTimeout(() => {
+            showCompletionModal();
+          }, 700);
+        }
+      } else {
+        // WRONG MATCH!
+        dropZone.classList.remove('wrong');
+        card.classList.remove('wrong-shake');
+        void dropZone.offsetWidth; // trigger reflow for animation restart
+        dropZone.classList.add('wrong');
+        card.classList.add('wrong-shake');
+
+        playErrorSound();
+        showFeedback('حاول مرة أخرى! فكر في الحل الأنسب لهذه المشكلة.', 'error', '💡');
+
+        setTimeout(() => {
+          dropZone.classList.remove('wrong');
+          card.classList.remove('wrong-shake');
+        }, 550);
+      }
+    }
+
+    function updateStatsUI() {
+      scoreValueEl.textContent = score;
+      scorePillEl.classList.add('bump');
+      setTimeout(() => scorePillEl.classList.remove('bump'), 250);
+
+      progressTextEl.textContent = `${solvedCount} / ${SOLUTIONS_DATA.length}`;
+      const percent = (solvedCount / SOLUTIONS_DATA.length) * 100;
+      progressFillEl.style.width = `${percent}%`;
+    }
+
+    function showCompletionModal() {
+      finalScoreEl.textContent = score;
+      completionModalEl.classList.add('show');
+      playVictorySound();
+
+      // Full-screen celebratory confetti bursts
+      spawnConfetti(window.innerWidth * 0.25, window.innerHeight * 0.35, 55);
+      spawnConfetti(window.innerWidth * 0.75, window.innerHeight * 0.35, 55);
+      setTimeout(() => {
+        spawnConfetti(window.innerWidth * 0.5, window.innerHeight * 0.25, 70);
+      }, 300);
+    }
+
+    /* ============================================================
+       9. Setup Drop Zones & Reset Game
+       ============================================================ */
+    function initDropZones() {
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          if (zone.classList.contains('filled')) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragenter', (e) => {
+          if (zone.classList.contains('filled')) return;
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          const cardId = e.dataTransfer.getData('text/plain');
+          handleAttempt(cardId, zone);
+        });
+
+        // Click / Tap placement fallback
+        zone.addEventListener('click', () => {
+          if (zone.classList.contains('filled')) return;
+          if (selectedCardId) {
+            handleAttempt(selectedCardId, zone);
+          } else {
+            showFeedback('اختر بطاقة حل ذكي أولاً ثم انقر هنا!', 'info', '👈');
+          }
+        });
+      });
+    }
+
+    function resetGame() {
+      score = 0;
+      solvedCount = 0;
+      clearCardSelection();
+      updateStatsUI();
+
+      completionModalEl.classList.remove('show');
+      emptyTrayMsgEl.classList.remove('show');
+
+      // Reset all problem panels & drop zones
+      document.querySelectorAll('.problem-panel').forEach(panel => {
+        panel.classList.remove('solved');
+      });
+
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.classList.remove('filled', 'drag-over', 'wrong', 'tap-ready');
+        zone.innerHTML = `<span class="drop-zone-label">⬇️ أسقط الحل الذكي هنا</span>`;
+      });
+
+      // Shuffle and re-render solution cards
+      solutionsListEl.innerHTML = '';
+      const shuffled = shuffleArray(SOLUTIONS_DATA);
+      shuffled.forEach(sol => {
+        solutionsListEl.appendChild(createSolutionCardElement(sol));
+      });
+    }
+
+    /* ============================================================
+       10. Event Listeners & Initialization
+       ============================================================ */
+    btnRetry.addEventListener('click', () => {
+      resetGame();
+      showFeedback('تمت إعادة اللعبة وترتيب البطاقات من جديد!', 'info', '🔄');
+    });
+
+    btnPlayAgain.addEventListener('click', () => {
+      resetGame();
+    });
+
+    btnSound.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDropZones();
+      resetGame();
+    });
+  </script>
+</body>
+</html>
